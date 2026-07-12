@@ -14,8 +14,7 @@ import 'package:http/http.dart' as http;
 // ============================================================
 class AIService {
   // ✅ مفتاح Vertex AI (يبدأ بـ AQ.)
-  static const String apiKey =
-      'AQ.Ab8RN6KjKSE_AYMJcJtw4MvaDAV67msXVaxUdMKPnQaeOToYxA';
+  static const String apiKey = 'hussain';
 
   // ✅ معلومات المشروع
   static const String projectId = '869394791356';
