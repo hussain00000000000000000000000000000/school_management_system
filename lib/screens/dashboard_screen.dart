@@ -4,6 +4,7 @@ import 'add_student.dart';
 import 'students_list_screen.dart';
 import '../data/database.dart';
 import 'rasea_screen.dart';
+import '../ai_gm/gmnai_ai.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -210,36 +211,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
         return const AddStudentScreen();
       case 2:
         return const StudentsListScreen();
+
       case 3:
-        return Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.auto_awesome,
-                size: 60,
-                color: Colors.grey[300],
-              ),
-              const SizedBox(height: 16),
-              Text(
-                '🤖 المساعد الذكي',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.grey[500],
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'قيد التطوير...',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.grey[400],
-                ),
-              ),
-            ],
-          ),
-        );
+        return const AIScreen();
+
       case 4:
         return Center(
           child: Column(

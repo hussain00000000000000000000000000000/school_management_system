@@ -60,14 +60,11 @@ class EditPrintScreen extends StatelessWidget {
           builder: (context) => EditStudentInfoScreen(
             student: student,
             onSaved: () {
-              if (onStudentUpdated != null) {
-                onStudentUpdated!();
-              }
+              if (onStudentUpdated != null) onStudentUpdated!();
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('✅ تم تحديث بيانات الطالب'),
-                  backgroundColor: Colors.green,
-                ),
+                    content: Text('✅ تم تحديث بيانات الطالب'),
+                    backgroundColor: Colors.green),
               );
               Navigator.pop(context, true);
             },
@@ -83,9 +80,8 @@ class EditPrintScreen extends StatelessWidget {
           onFieldAdded: () {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('✅ تم إضافة الحقل الجديد'),
-                backgroundColor: Colors.green,
-              ),
+                  content: Text('✅ تم إضافة الحقل الجديد'),
+                  backgroundColor: Colors.green),
             );
           },
         ),
@@ -109,9 +105,7 @@ class EditPrintScreen extends StatelessWidget {
         ),
         body: Row(
           children: [
-            // =============================================
-            // القائمة الجانبية (مفعلة)
-            // =============================================
+            // القائمة الجانبية
             Container(
               width: 300,
               decoration: BoxDecoration(
@@ -120,25 +114,21 @@ class EditPrintScreen extends StatelessWidget {
                       left: BorderSide(color: Colors.grey.shade300, width: 1))),
               child: Column(
                 children: [
-                  // رأس القائمة
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: primaryBlue.withOpacity(0.05),
                       border: Border(
-                        bottom:
-                            BorderSide(color: Colors.grey.shade200, width: 1),
-                      ),
+                          bottom: BorderSide(
+                              color: Colors.grey.shade200, width: 1)),
                     ),
                     child: Row(
                       children: [
                         Icon(Icons.menu_rounded, color: primaryBlue),
                         const SizedBox(width: 10),
-                        const Text(
-                          'الإجراءات',
-                          style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.bold),
-                        ),
+                        const Text('الإجراءات',
+                            style: TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.bold)),
                       ],
                     ),
                   ),
@@ -170,9 +160,9 @@ class EditPrintScreen extends StatelessWidget {
                               onTap: () {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
-                                    content: Text('🔄 تم إعادة تعيين التصميم'),
-                                    backgroundColor: Colors.orange,
-                                  ),
+                                      content:
+                                          Text('🔄 تم إعادة تعيين التصميم'),
+                                      backgroundColor: Colors.orange),
                                 );
                               }),
                           _buildActionCard(
@@ -182,9 +172,8 @@ class EditPrintScreen extends StatelessWidget {
                               onTap: () {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
-                                    content: Text('✅ تم حفظ التصميم'),
-                                    backgroundColor: Colors.green,
-                                  ),
+                                      content: Text('✅ تم حفظ التصميم'),
+                                      backgroundColor: Colors.green),
                                 );
                               }),
                         ],
@@ -193,7 +182,7 @@ class EditPrintScreen extends StatelessWidget {
                   ),
                   // تذييل القائمة
                   Container(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: Colors.grey.shade50,
                       border: Border(
@@ -203,7 +192,7 @@ class EditPrintScreen extends StatelessWidget {
                     child: Row(
                       children: [
                         Icon(Icons.info_outline_rounded,
-                            color: Colors.grey.shade600, size: 18),
+                            color: Colors.grey.shade600, size: 16),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -220,13 +209,10 @@ class EditPrintScreen extends StatelessWidget {
               ),
             ),
 
-            // =============================================
             // منطقة المعاينة
-            // =============================================
             Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
-                child: Center(
+              child: Center(
+                child: SingleChildScrollView(
                   child: Container(
                     width: 850,
                     padding: const EdgeInsets.all(35),
@@ -235,6 +221,7 @@ class EditPrintScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: Colors.grey.shade300)),
                     child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
@@ -281,10 +268,10 @@ class EditPrintScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 30),
+                        const SizedBox(height: 20),
                         _buildSectionTitle('البيانات الشخصية الأساسية',
                             primaryBlue, goldenColor),
-                        const SizedBox(height: 15),
+                        const SizedBox(height: 10),
                         Row(
                           children: [
                             Expanded(
@@ -296,7 +283,7 @@ class EditPrintScreen extends StatelessWidget {
                                     student.motherName, inputFieldBg))
                           ],
                         ),
-                        const SizedBox(height: 15),
+                        const SizedBox(height: 10),
                         Row(
                           children: [
                             Expanded(
@@ -310,10 +297,10 @@ class EditPrintScreen extends StatelessWidget {
                                     inputFieldBg))
                           ],
                         ),
-                        const SizedBox(height: 25),
+                        const SizedBox(height: 20),
                         _buildSectionTitle(
                             'المعلومات الأكاديمية', primaryBlue, goldenColor),
-                        const SizedBox(height: 15),
+                        const SizedBox(height: 10),
                         Row(
                           children: [
                             Expanded(
@@ -325,23 +312,7 @@ class EditPrintScreen extends StatelessWidget {
                                     'الصف', student.grade, inputFieldBg))
                           ],
                         ),
-                        const SizedBox(height: 15),
-                        Row(
-                          children: [
-                            Expanded(
-                                child: _buildInfoItem(
-                                    'المدرسة السابقة',
-                                    student.previousSchool ?? 'غير محدد',
-                                    inputFieldBg)),
-                            const SizedBox(width: 16),
-                            Expanded(
-                                child: _buildInfoItem(
-                                    'المدرسة المستضيفة',
-                                    student.hostSchool ?? 'غير محدد',
-                                    inputFieldBg))
-                          ],
-                        ),
-                        const SizedBox(height: 25),
+                        const SizedBox(height: 20),
                         _buildInfoItem('ملاحظات',
                             student.notes ?? 'لا توجد ملاحظات', inputFieldBg),
                       ],
@@ -351,39 +322,6 @@ class EditPrintScreen extends StatelessWidget {
               ),
             ),
           ],
-        ),
-        bottomNavigationBar: Container(
-          padding: const EdgeInsets.all(16),
-          color: Colors.white,
-          child: Row(
-            children: [
-              Expanded(
-                child: ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                      backgroundColor: goldenColor,
-                      foregroundColor: primaryBlue,
-                      minimumSize: const Size(double.infinity, 50)),
-                  onPressed: _printCard,
-                  icon: const Icon(Icons.print),
-                  label: const Text('طباعة البطاقة',
-                      style: TextStyle(fontWeight: FontWeight.bold)),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                      backgroundColor: primaryBlue,
-                      foregroundColor: Colors.white,
-                      minimumSize: const Size(double.infinity, 50)),
-                  onPressed: _openEditStudent,
-                  icon: const Icon(Icons.edit),
-                  label: const Text('تعديل البيانات',
-                      style: TextStyle(fontWeight: FontWeight.bold)),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -420,33 +358,30 @@ class EditPrintScreen extends StatelessWidget {
         ],
       );
 
-  Widget _buildActionCard({
-    required IconData icon,
-    required String title,
-    required Color color,
-    required VoidCallback onTap,
-  }) {
+  Widget _buildActionCard(
+      {required IconData icon,
+      required String title,
+      required Color color,
+      required VoidCallback onTap}) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.08),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: color.withOpacity(0.15)),
-        ),
+            color: color.withOpacity(0.08),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: color.withOpacity(0.15))),
         child: Row(
           children: [
             Icon(icon, color: color, size: 22),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                title,
-                style: TextStyle(
-                    fontWeight: FontWeight.w600, color: color, fontSize: 14),
-              ),
-            ),
+                child: Text(title,
+                    style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: color,
+                        fontSize: 14))),
             Icon(Icons.arrow_forward_ios_rounded,
                 color: color.withOpacity(0.5), size: 14),
           ],
